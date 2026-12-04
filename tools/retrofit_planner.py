@@ -6,6 +6,7 @@ Uses only the Python standard library.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 
 HOURS_PER_YEAR = 8760.0
@@ -16,6 +17,8 @@ def number(data, key, default=0.0):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{key} must be a number")
     value = float(value)
+    if not math.isfinite(value):
+        raise ValueError(f"{key} must be finite")
     if value < 0:
         raise ValueError(f"{key} cannot be negative")
     return value
@@ -29,6 +32,9 @@ def fraction(data, key, default):
 
 
 def calculate(data):
+    if not isinstance(data, dict):
+        raise ValueError("Input data must be a JSON object")
+
     load = number(data, "average_facility_load_mw")
     if load <= 0:
         raise ValueError("average_facility_load_mw must be greater than zero")
@@ -51,7 +57,9 @@ def calculate(data):
     reserve = fraction(data, "battery_reserve_fraction", 0.10)
     efficiency = fraction(data, "battery_discharge_efficiency", 0.95)
     if usable <= 0 or reserve >= 1 or efficiency <= 0:
-        raise ValueError("Battery usable fraction and efficiency must be >0; reserve must be <1")
+        raise ValueError(
+            "Battery usable fraction and efficiency must be >0; reserve must be <1"
+        )
     deliverable = battery_mwh * usable * (1 - reserve) * efficiency
     critical_mw = load * critical_share
 
@@ -68,14 +76,16 @@ def calculate(data):
         "critical_load_mw_assumed": round(critical_mw, 3),
         "battery_deliverable_energy_after_reserve_mwh": round(deliverable, 2),
         "estimated_battery_autonomy_hours": round(deliverable / critical_mw, 2),
-        "battery_power_covers_assumed_critical_load": battery_mw >= critical_mw and battery_mw > 0,
+        "battery_power_covers_assumed_critical_load": (
+            battery_mw >= critical_mw and battery_mw > 0
+        ),
         "warnings": [
             "Annual energy coverage does not prove 24/7 clean-energy matching.",
             "Battery autonomy is a simplified estimate, not a guaranteed runtime.",
             "Check battery MW against peak, transient, UPS, and motor-start requirements.",
             "No grid, generator, UPS, protection, or islanding design is validated.",
-            "Replace example inputs with measured site data and verified resource data."
-        ]
+            "Replace example inputs with measured site data and verified resource data.",
+        ],
     }
 
 
@@ -86,8 +96,6 @@ def main():
     args = parser.parse_args()
     try:
         data = json.loads(args.input_json.read_text(encoding="utf-8"))
-        if not isinstance(data, dict):
-            raise ValueError("Input JSON must contain an object")
         result = calculate(data)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         parser.error(str(exc))

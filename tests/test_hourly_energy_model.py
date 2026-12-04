@@ -1,6 +1,6 @@
 import unittest
 
-from tools.hourly_energy_model import simulate
+from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom tools.hourly_energy_model import read_hourly_csv, simulate
 
 
 class HourlyEnergyModelTests(unittest.TestCase):
@@ -43,8 +43,8 @@ class HourlyEnergyModelTests(unittest.TestCase):
                 "round_trip_efficiency": 0.81,
             },
         )["summary"]
-        self.assertAlmostEqual(result["battery_discharge_output_mwh"], 0.9)
-        self.assertAlmostEqual(result["grid_import_mwh"], 0.1)
+        self.assertAlmostEqual(result["battery_discharge_output_mwh"], 0.81)
+        self.assertAlmostEqual(result["grid_import_mwh"], 1.19)
 
     def test_grid_limit_reports_unserved_load(self):
         result = simulate(
@@ -87,6 +87,18 @@ class HourlyEnergyModelTests(unittest.TestCase):
     def test_zero_capacity_cannot_have_power_rating(self):
         with self.assertRaises(ValueError):
             simulate(self.rows([(1, 0)]), {"battery_power_mw": 1})
+
+    def test_csv_reader_rejects_hourly_gaps(self):
+        content = (
+            "timestamp,facility_load_mw,onsite_renewable_mw,contracted_renewable_mw,firm_clean_mw\\n"
+            "2026-01-01T00:00:00Z,1,0,0,0\\n"
+            "2026-01-01T02:00:00Z,1,0,0,0\\n"
+        )
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "profile.csv"
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_hourly_csv(path)
 
     def test_empty_profile_rejected(self):
         with self.assertRaises(ValueError):

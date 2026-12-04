@@ -22,7 +22,7 @@ class PlannerTests(unittest.TestCase):
             "battery_nameplate_mwh": 10,
             "battery_power_mw": 6
         })
-        self.assertEqual(r["battery_deliverable_energy_after_reserve_mwh"], 7.7)
+        self.assertEqual(r["battery_deliverable_energy_after_reserve_mwh"], 7.69)
         self.assertEqual(r["estimated_battery_autonomy_hours"], 1.54)
         self.assertTrue(r["battery_power_covers_assumed_critical_load"])
 

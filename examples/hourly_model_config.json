@@ -1,0 +1,9 @@
+{
+  "battery_capacity_mwh": 20,
+  "battery_power_mw": 5,
+  "battery_charge_power_mw": 5,
+  "battery_reserve_fraction": 0.10,
+  "initial_soc_fraction": 0.10,
+  "round_trip_efficiency": 0.90,
+  "grid_import_limit_mw": 100
+}

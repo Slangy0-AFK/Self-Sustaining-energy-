@@ -21,7 +21,7 @@ class HourlyEnergyModelTests(unittest.TestCase):
 
     def test_surplus_charges_battery_and_later_serves_load(self):
         result = simulate(
-            self.rows([(1, 2), (2, 0)]),
+            self.rows([(1, 2), (1, 0)]),
             {
                 "battery_capacity_mwh": 1,
                 "battery_power_mw": 1,

@@ -1,6 +1,9 @@
 import unittest
 
-from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom tools.hourly_energy_model import read_hourly_csv, simulate
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from tools.hourly_energy_model import read_hourly_csv, simulate
 
 
 class HourlyEnergyModelTests(unittest.TestCase):

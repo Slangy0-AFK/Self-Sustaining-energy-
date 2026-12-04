@@ -1,0 +1,14 @@
+{
+  "facility_name": "EXAMPLE ONLY - replace with real site data",
+  "average_facility_load_mw": 20.0,
+  "critical_load_fraction": 0.75,
+  "onsite_solar_dc_mw": 5.0,
+  "solar_specific_yield_kwh_per_kw_year": 1300,
+  "contracted_renewable_mwh_per_year": 25000,
+  "firm_clean_energy_mwh_per_year": 10000,
+  "battery_nameplate_mwh": 40.0,
+  "battery_power_mw": 15.0,
+  "battery_usable_fraction": 0.90,
+  "battery_reserve_fraction": 0.10,
+  "battery_discharge_efficiency": 0.95
+}

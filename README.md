@@ -9,12 +9,29 @@ The goal is to retrofit the data centers that already exist, not assume every op
 ## Start here
 
 1. Read the [Brownfield Retrofit Playbook](RETROFIT_PLAYBOOK.md).
-2. Copy [example facility inputs](examples/sample_site.json) and replace the sample values with measured site data.
-3. Run the [retrofit planner](tools/retrofit_planner.py):
+2. Review the [pilot site design basis](PILOT_SITE_DESIGN.md) and [candidate selection note](PILOT_CANDIDATE_SELECTION.md).
+3. Copy [example facility inputs](examples/sample_site.json) and replace the sample values with measured site data.
+4. Run the [retrofit planner](tools/retrofit_planner.py):
 
        python tools/retrofit_planner.py examples/sample_site.json
 
-4. Use the existing [facility assessment template](templates/facility-assessment.md) to collect verified site information.
+5. Use the [facility assessment template](templates/facility-assessment.md) to collect verified site information.
+
+## Run the tests
+
+**Requirements:** Python 3.11 or newer. The planner and tests use only Python's standard library; no package installation is needed.
+
+From the repository root, run:
+
+       python -m unittest discover -s tests -v
+
+To run the planner against the example input:
+
+       python tools/retrofit_planner.py examples/sample_site.json
+
+The example is illustrative only. Replace it with measured facility data before using results for a site decision. The automated tests check calculation behavior and input validation; they do not validate an engineering design or prove real-world performance.
+
+GitHub Actions runs the same test suite when code is pushed or a pull request is opened.
 
 ## What this project is building
 
@@ -37,7 +54,7 @@ The goal is to retrofit the data centers that already exist, not assume every op
 
 The planner uses only Python's standard library. It estimates annual facility energy, on-site solar production, contracted renewable and firm-clean supply, annual coverage and shortfall, and simplified battery autonomy for a stated critical load.
 
-It is an early screening calculator—not an hourly dispatch model, solar-resource assessment, electrical design, or guarantee. All sample inputs must be replaced with verified site data.
+Input checks reject missing or invalid numeric values, negative values, non-finite numbers, and out-of-range fractions. The planner is still an early screening calculator—not an hourly dispatch model, solar-resource assessment, electrical design, or guarantee. All sample inputs must be replaced with verified site data.
 
 ## Existing engineering reference
 
@@ -45,9 +62,9 @@ The repository also contains 14 engineering guides covering facility assessment,
 
 ## Development status
 
-- **Added in this branch:** brownfield retrofit playbook, standard-library screening calculator, example input, and automated tests.
+- **Added in this branch:** brownfield retrofit playbook, standard-library screening calculator, example input, automated unit tests, and GitHub Actions test workflow.
 - **Not yet established:** pilot site, verified interval load data, site-specific renewable resource, vendor quotations, utility approval, engineered drawings, construction, or measured operating results.
-- **Next proof point:** assess one real facility and validate the model against interval meter data and a qualified engineering study.
+- **Next proof point:** assess one real facility and validate an hourly energy model against interval meter data and a qualified engineering study.
 
 ## Safety
 

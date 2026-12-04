@@ -26,5 +26,8 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Check planner example
+      - name: Check annual planner example
         run: python tools/retrofit_planner.py examples/sample_site.json
+
+      - name: Check hourly model example
+        run: python tools/hourly_energy_model.py examples/hourly_profile_sample.csv examples/hourly_model_config.json

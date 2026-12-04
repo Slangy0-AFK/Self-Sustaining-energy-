@@ -1,0 +1,13 @@
+Equipment ID,Equipment Type,Manufacturer,Model,Quantity,Unit Cost,Total Cost,Nameplate Rating,Efficiency Rating,Warranty Years,Installation Date,Last Maintenance,Maintenance Schedule,Status,Notes
+SOLAR-001,PV Module,Silfab,SPM 440W,XXX,$0.75,$0,440W,21%,25,TBD,TBD,N/A,Pending Installation,
+SOLAR-002,DC Combiner,Littelfuse,6-String Combiner,20,$500,$10000,15A per string,N/A,2,TBD,TBD,Annual Inspection,Pending Installation,
+SOLAR-003,String Inverter,SMA,Tripower 25000,2,$8000,$16000,25kW,98.5%,10,TBD,TBD,Annual Service,Pending Installation,
+BATT-001,Battery Module,LG,RESU 10H,20,$5000,$100000,10kWh,96%,10,TBD,TBD,Monthly SOC Check,Pending Installation,
+BATT-002,BMS Master Controller,LG,BMS Module,1,$2000,$2000,N/A,N/A,10,TBD,TBD,Continuous Monitoring,Pending Installation,
+BATT-003,PCS AC Side,LG,RESU Manager,1,$8000,$8000,15kW AC,95%,10,TBD,TBD,Annual Service,Pending Installation,
+ELEC-001,Main Service Disconnect,Siemens,PQ1206NRB,1,$1500,$1500,200A,N/A,N/A,TBD,TBD,N/A,Pending Installation,
+ELEC-002,Automatic Transfer Switch,Kohler,Smart Switch 200A,1,$2500,$2500,200A,N/A,N/A,TBD,TBD,Annual Test,Pending Installation,
+COOL-001,Chiller,Trane,CenTraVac,1,$50000,$50000,500 tons,0.45 kW/ton,10,TBD,TBD,Annual Maintenance,Pending Installation,
+COOL-002,Cooling Tower,BAC,FXV-500,1,$25000,$25000,500 tons,N/A,10,TBD,TBD,Quarterly Cleaning,Pending Installation,
+EMS-001,Energy Management System,Siemens,S7-1200,1,$3000,$3000,N/A,N/A,5,TBD,TBD,Software Updates,Pending Installation,
+METER-001,Main Energy Meter,Siemens,PAC3100,1,$1000,$1000,480V,N/A,N/A,TBD,TBD,Annual Calibration,Pending Installation,

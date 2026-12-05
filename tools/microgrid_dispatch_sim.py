@@ -205,8 +205,8 @@ def main():
                              a.crate_h, a.initial_soc, a.generator_kw)
                 rows.append(summarize(r, a.kwh_per_liter))
                 if first and a.export:
-                    np.savetxt(a.export, np.column_stack([r["pv"], r["load"], r["direct"], r["dis"], r["gen"], r["cur"], r["soc"]]),
-                               delimiter=",", header="pv_kw,load_kw,pv_to_load_kw,battery_discharge_kw,generator_kw,curtailed_kw,soc_kwh", comments="")
+                    np.savetxt(a.export, np.column_stack([r["pv"], r["load"], r["direct"], r["dis"], r["gen"], r["unserved"], r["cur"], r["soc"]]),
+                               delimiter=",", header="pv_kw,load_kw,pv_to_load_kw,battery_discharge_kw,generator_kw,unserved_kw,curtailed_kw,soc_kwh", comments="")
                     first = False
             m = {k: float(np.mean([x[k] for x in rows])) for k in rows[0]}
             worst7 = max(x["worst_7d_mwh"] for x in rows)

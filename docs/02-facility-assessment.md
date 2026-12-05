@@ -1,56 +1,33 @@
 # Facility Assessment
 
-## Purpose
-Document comprehensive assessment of the data center facility including site characteristics, existing infrastructure, and energy baseline.
+## Purpose and boundary
 
-## Assessment Components
+Establish the evidence-backed site baseline for concept development and sizing. This guide owns collection and quality review of facility inputs; detailed design calculations belong in Documents 03–07. Use the [facility assessment template](../templates/facility-assessment.md) to record evidence.
 
-### Site Characteristics
-- Geographic location and coordinates
-- Altitude and elevation
-- Soil composition and bearing capacity
-- Water availability and quality
-- Proximity to transmission lines
-- Access to transportation
+## Collect site evidence
 
-### Building Infrastructure
-- Facility dimensions and layout
-- Roof structure and load capacity
-- Existing electrical systems
-- HVAC systems capacity
-- Building orientation and exposure
-- Structural conditions
+Request source documents where available, and record source, date/period, units, completeness, and confidence for each input:
 
-### Energy Baseline
-- Current energy consumption (kWh/year)
-- Peak demand (kW)
-- Load profile by hour/day/month/season
-- Historical energy costs
-- Current energy sources
-- Energy loss assessment
+- Utility interval data at the finest practical time resolution, bills, tariffs, demand charges, service limits, and outage history.
+- Electrical one-lines, transformer/switchgear ratings, protection settings, UPS and backup systems, generator/fuel records, and interconnection documents.
+- IT/rack inventory and measured power by operating mode; identify critical and shed-able loads separately.
+- Cooling equipment, measured power and thermal conditions, water use, control sequences, maintenance condition, and planned changes.
+- Roof and land surveys, structural capacity, access, shading, easements, environmental constraints, and potential equipment locations.
+- Site weather/resource data, water availability/quality, geotechnical information, noise limits, and local hazards.
+- Current and planned operating schedules, growth assumptions, redundancy topology, and restrictions on service interruptions.
 
-### IT Equipment Assessment
-- Server inventory and specifications
-- Rack density and power requirements
-- Current cooling distribution
-- UPS/backup power systems
-- Network equipment power draw
+Distinguish measured values from nameplate values, estimates, and assumptions. Reconcile meter totals and time zones; document missing intervals, meter boundaries, and any data cleaning.
 
-### Available Resources
-- Roof space for solar installation
-- Ground space availability
-- Water resources
-- Wind exposure
-- Existing storage capacity
+## Baseline and load cases
 
-## Assessment Methodology
-[Document assessment procedures and tools used]
+Build a time series for facility demand and, where possible, separate IT, cooling, and other loads. Summarize annual energy, peak demand, daily/seasonal patterns, minimum load, ramps, and coincident peaks. Define normal, high-growth, maintenance, and contingency cases with the project team. Do not infer demand solely from nameplates or a single peak reading.
 
-## Site Photographs
-[Attach photos of key areas]
+Identify critical loads and the duration/service expected for each. Check the baseline against utility bills and known facility operating events before using it for sizing.
 
-## Document Owner
-[To be assigned]
+## Resource and constructability review
 
-## Last Updated
-[Date]
+Screen usable PV area, shading, roof age and structural capacity, ground-mount options, access, equipment clearances, utility route, water and heat rejection constraints, and permitting risks. Treat desktop screening as provisional until survey and engineering confirmation.
+
+## Outputs and handoff
+
+Issue an evidence register, interval load data with quality notes, site constraints drawing/list, load-case definitions, and unresolved data requests. Pass the approved baseline to the electrical, PV, storage, cooling, controls, and financial analyses. Chicago is an illustrative scoping example only and must not be used as the location or weather basis for another site.

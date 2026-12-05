@@ -1,109 +1,21 @@
 # Energy Storage
 
-## Purpose
-Specify the battery energy storage system (BESS) for load shifting, peak shaving, and renewable integration.
+## Purpose and ownership
 
-## Battery System Architecture
+Define storage service, power and energy requirements, dispatch, usable capacity, and lifecycle assumptions. Electrical topology belongs in Document 03; controls implementation belongs in Document 07; vendor submittals belong in Document 08.
 
-### Technology Selection
-- Chemistry (Lithium-ion, Lead-acid, Flow battery, etc.)
-- Nameplate capacity (kWh)
-- Nominal power rating (kW)
-- Round-trip efficiency
-- Cycle life and calendar life
-- Warranty terms
+## Define the service before capacity
 
-### Storage Capacity Sizing
-- Peak shaving hours
-- Night-time load coverage
-- Renewable intermittency buffer
-- Emergency backup duration
-- Degradation curve
+List required services separately: ride-through, critical-load support, renewable shifting, demand management, grid services, or island operation. For each, specify load boundary, power, duration, response, reserve, operating frequency, and whether services may occur simultaneously. Do not equate nameplate energy with deliverable usable energy.
 
-### Battery Module and Cell Specifications
-- Module voltage and capacity
-- Series/parallel configuration
-- Module count and arrangement
-- Balancing requirements
-- Thermal management
+## Sizing and operating analysis
 
-## Battery Management System (BMS)
+Use approved interval load, renewable generation, and operating cases. Model charge/discharge power limits, usable state-of-charge window, conversion and auxiliary losses, temperature limits, degradation, reserve, outage duration, and replenishment opportunity. Compare power-limited and energy-limited cases and report the assumptions driving each result.
 
-### Functions
-- Cell/module voltage monitoring
-- Temperature monitoring and control
-- SOC and SOH estimation
-- Charge/discharge control
-- Fault detection and isolation
-- Communication with master controls
+Assess dispatch across the time series, including adverse low-resource periods and required reserve. Run a separate adequacy analysis for island operation; an annual energy balance is insufficient evidence of outage duration or reliability. If using the supplied workbook, treat its dispatch as illustrative until synthetic solar is replaced by site-specific hourly data and formulas/checks are reviewed.
 
-### Safety Systems
-- Thermal management
-- Overcharge protection
-- Over-discharge protection
-- Overcurrent protection
-- Electrical isolation
-- Gas ventilation (if applicable)
+## Safety, lifecycle, and outputs
 
-## Energy Storage Dispatch Strategy
+Evaluate technology-specific hazards, siting, thermal management, fire protection, ventilation, isolation, emergency response, degradation, replacement, recycling, and vendor support with qualified professionals and the AHJ. Do not prescribe chemistry or safety design before site and vendor review.
 
-### Operating Modes
-- Peak shaving
-- Load shifting
-- Demand response
-- Frequency regulation
-- Renewable smoothing
-- Emergency backup
-
-### Control Logic
-- Priority rules
-- SOC limits (minimum/maximum)
-- Ramping rate limits
-- Forecast-based optimization
-- Real-time adjustment
-
-## Efficiency and Performance
-
-### Round-Trip Efficiency
-- AC to DC conversion losses
-- Battery internal losses
-- Thermal losses
-- Aging effects
-
-### Performance Degradation
-- Capacity fade
-- Internal resistance increase
-- Expected lifetime (10-15 years)
-- Replacement triggers
-
-## Installation and Commissioning
-- Safety protocols
-- Pre-commissioning tests
-- Commissioning procedures
-- Performance verification
-- Documentation
-
-## Maintenance Plan
-- Preventive maintenance schedule
-- Testing procedures
-- Performance monitoring
-- Replacement criteria
-- End-of-life handling
-
-## Environmental and Safety Compliance
-- Fire suppression systems
-- Ventilation requirements
-- Spill containment
-- Waste disposal procedures
-- Recycling considerations
-
-## Document Owner
-[To be assigned]
-
-## Last Updated
-[Date]
-
-## References
-- IEEE 1013 (Recommended Practice for Battery Energy Storage Systems)
-- NFPA 110 (Emergency and Standby Power Systems)
-- Manufacturer technical documentation
+Issue a service definition, power/energy and usable-capacity requirements, dispatch assumptions, degradation/replacement basis, safety interfaces, and acceptance quantities. Record uncertainty and pass requirements to Documents 03, 07, 08, 10, 11, and 12.

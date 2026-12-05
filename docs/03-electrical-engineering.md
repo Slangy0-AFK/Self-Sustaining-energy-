@@ -1,81 +1,25 @@
 # Electrical Engineering
 
-## Purpose
-Define electrical system design, distribution, protection, and integration of renewable generation with the data center grid.
+## Purpose and ownership
 
-## Electrical System Architecture
+Develop the electrical architecture and analysis for utility, on-site generation, storage, critical loads, protection, and operating modes. Site facts belong in Document 02; vendor data requirements belong in Document 08; construction requirements belong in Document 09.
 
-### Primary Power Sources
-- Utility grid integration
-- Solar photovoltaic system
-- Energy storage system
-- Backup generators (diesel/biodiesel)
+## Architecture and operating modes
 
-### Distribution Network
-- Primary voltage levels (kV)
-- Secondary voltage distribution
-- Transformer specifications
-- Switchgear and protection devices
-- Cable sizing and routing
+Prepare a one-line showing utility service, buses, transformers, switchgear, UPS, generators if used, PV inverters, storage power-conversion systems, critical-load boundaries, metering, and switching points. Define normal grid-connected, import/export-limited, island transition, island operation, resynchronization, and restoration modes as applicable.
 
-### Switchgear and Controls
-- Main service disconnect
-- Automatic transfer switches (ATS)
-- Motor control centers
-- Branch circuit breakers
-- Overcurrent protection coordination
+For each mode, identify available sources, load priority, reserve requirements, transfer/interruption expectations, fault behavior, and operator actions. Confirm that the proposed architecture can support the operating outcome in Document 01; annual renewable matching alone does not establish island capability.
 
-### Power Quality
-- Harmonic distortion limits
-- Voltage regulation requirements
-- Phase balance specifications
-- Frequency stability measures
-- Surge protection
+## Required studies and interfaces
 
-## Solar Integration
+Determine project-specific study scope with the engineer of record and utility. Typical considerations include load flow, short circuit, protection coordination, grounding, arc-flash, voltage regulation, power quality, cable/transformer capacity, and dynamic or transient behavior where the operating mode requires it.
 
-### Inverter Specifications
-- AC/DC conversion efficiency
-- Maximum power point tracking (MPPT)
-- Grid interconnection capabilities
-- Fault ride-through capability
-- Communication protocols
+Coordinate inverter and storage controls, protective relays, anti-islanding and intentional-island functions, transfer equipment, utility limits, metering, and communications. Do not assume a device’s grid-forming capability or fault contribution; obtain applicable vendor data and validate system behavior.
 
-### Battery Integration
-- Charge/discharge controllers
-- State of charge (SOC) management
-- Voltage regulation
-- Current limiting
-- Thermal management
+## Inputs and outputs
 
-## Utility Interconnection
-- Interconnection agreement requirements
-- Protective relaying coordination
-- Islanding prevention
-- Safety disconnects
-- Metering and monitoring
+Use the approved interval/load cases and site constraints from Document 02. Record assumptions, operating cases, equipment ratings, study results, limitations, and required approvals. Issue coordinated one-lines, study reports, protection/sequence requirements, and interface requirements for procurement and acceptance.
 
-## Calculations and Analysis
-- Load flow analysis
-- Short circuit analysis
-- Voltage drop calculations
-- Cable ampacity calculations
-- System efficiency modeling
+## Safety and compliance
 
-## Safety Systems
-- Arc flash mitigation
-- Grounding and bonding
-- Lightning protection
-- EMI/RFI shielding
-- Emergency shutdown systems
-
-## Document Owner
-[To be assigned]
-
-## Last Updated
-[Date]
-
-## References
-- NEC Articles 690, 705, 706
-- IEEE 1547 (Interconnection of Distributed Resources)
-- NFPA 70E (Electrical Safety)
+Confirm applicable adopted electrical codes, utility rules, and test requirements for the actual jurisdiction. Document 10 owns the compliance register and hazard coordination; this guide does not establish code compliance.

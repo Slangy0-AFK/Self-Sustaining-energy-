@@ -1,171 +1,81 @@
 # Facility Assessment Template
 
-## Project Information
-**Project Name:** 
-**Location:** 
-**Date of Assessment:** 
-**Assessed By:** 
-**Contact Information:** 
+Use this form to collect evidence for a specific site. Mark entries as measured, utility/vendor record, nameplate, estimate, or assumption. Record source, date/period, units, confidence, and reviewer for each material value. Do not substitute values from the Chicago scoping example or workbook illustrations.
 
----
+## Project and boundary
 
-## 1. Site Description
+- Project/site name:
+- Assessment date and preparer:
+- Facility boundary and included meters:
+- Operating outcome being evaluated:
+- Critical loads and required service:
+- Known exclusions and constraints:
 
-### Geographic Information
-- **Address:** 
-- **City/State/ZIP:** 
-- **Latitude/Longitude:** 
-- **Elevation:** 
-- **Time Zone:** 
+## Evidence register
 
-### Building Information
-- **Facility Type:** 
-- **Year Built:** 
-- **Building Size (sq ft):** 
-- **Number of Floors:** 
-- **Roof Type:** 
-- **Roof Condition:** 
-- **Orientation:** 
+| Item / data point | Value / file reference | Units and period | Source / date | Evidence type | Confidence / gaps | Reviewer |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
----
+## Site information
 
-## 2. Current Energy Profile
+- Address / coordinates / time zone:
+- Elevation and site survey reference:
+- Facility use, floor area, age, and operating schedule:
+- Roof type, age, usable area, structural assessment reference:
+- Ground space, access, easements, setbacks, and equipment areas:
+- Weather/resource data source and period:
+- Water availability, quality, restrictions, and cost source:
+- Geotechnical, environmental, flood, wind, snow, seismic, noise, or other relevant constraints:
 
-### Historical Consumption
-| Month | Energy (kWh) | Peak Demand (kW) | Utility Cost ($) |
-|-------|---|---|---|
-| January | | | |
-| February | | | |
-| March | | | |
-| April | | | |
-| May | | | |
-| June | | | |
-| July | | | |
-| August | | | |
-| September | | | |
-| October | | | |
-| November | | | |
-| December | | | |
-| **Annual Total** | | | |
+## Utility and energy baseline
 
-### Energy Rates
-- **Energy Rate ($/kWh):** 
-- **Demand Charge ($/kW/month):** 
-- **Fixed Monthly Charge ($):** 
-- **Other Charges:** 
+- Utility/provider and service agreement reference:
+- Meter identifiers, boundaries, and interval:
+- Utility interval data period and completeness:
+- Tariff, demand charges, export rules, and effective date:
+- Outage and power-quality history:
+- Existing one-line / protection / interconnection document references:
 
----
+| Month or period | Energy (kWh) | Peak demand (kW) | Cost and currency | Data source / notes |
+|---|---:|---:|---:|---|
+| | | | | |
 
-## 3. Facility Systems Assessment
+Attach interval data separately where practical. Note time zone, daylight-saving treatment, missing intervals, and reconciliation to bills.
 
-### Electrical Infrastructure
-- **Main Service Size (A):** 
-- **Service Voltage (V):** 
-- **Number of Transformers:** 
-- **Transformer Capacity (kVA):** 
-- **Existing Backup Power:** 
-- **UPS System Capacity (kVA):** 
-- **Spare Electrical Capacity:** 
+## Load and equipment baseline
 
-### Roof Assessment
-- **Total Roof Area (sq ft):** 
-- **Usable Roof Area (sq ft):** 
-- **Roof Penetrations:** 
-- **Weight Capacity (psf):** 
-- **Roof Orientation (degrees):** 
-- **Average Tilt (degrees):** 
-- **Shading Obstructions:** 
+| Load/system | Normal / peak demand | Schedule or profile | Criticality / duration | Meter or source | Planned changes |
+|---|---:|---|---|---|---|
+| IT / racks | | | | | |
+| Cooling | | | | | |
+| Other facility loads | | | | | |
 
-### Heating, Ventilation, and Cooling (HVAC)
-- **Current System Type:** 
-- **Chiller Capacity (tons):** 
-- **Cooling Tower Type:** 
-- **Chilled Water Temperature (°F):** 
-- **Return Water Temperature (°F):** 
-- **System Age (years):** 
-- **Estimated Remaining Life (years):** 
-- **Efficiency Rating (kW/ton):** 
+- IT/rack inventory and measurement period:
+- Existing UPS, generator, fuel, storage, switchgear, and transformer details:
+- Cooling equipment, measured power, temperatures, water, and operating constraints:
+- Load growth scenarios and basis:
 
-### IT Infrastructure
-- **Server Room Size (sq ft):** 
-- **Rack Count:** 
-- **Average Power per Rack (kW):** 
-- **Peak Power Draw (kW):** 
-- **Current PUE (Power Usage Effectiveness):** 
-- **Cooling Distribution Method:** 
-- **Hot Aisle/Cold Aisle Containment:** 
+## Site and resource screening
 
----
+- PV/renewable usable area, shading, access, and survey reference:
+- Structural verification required / owner:
+- Grid capacity, interconnection constraints, export/import limits:
+- Cooling/heat rejection and water constraints:
+- Construction, access, outage, and operational constraints:
 
-## 4. Available Resources
+## Findings and follow-up
 
-### Solar Resource
-- **Annual Solar Irradiance (kWh/m²/year):** 
-- **Clear Sky Days per Year:** 
-- **Average Cloud Cover:** 
-- **Dust/Dirt Impact:** 
+| Data gap / risk / opportunity | Required action | Owner | Due date | Status |
+|---|---|---|---|---|
+| | | | | |
 
-### Space Availability
-- **Roof Space:** [ ] Available   [ ] Limited   [ ] Not Available
-- **Ground Space (sq ft):** 
-- **Structural Support for Equipment:** 
-- **Access for Installation:** 
+- Preliminary options for further study:
+- Assumptions that must not be used as design inputs:
+- Required professional / utility / AHJ review:
 
-### Water Resources
-- **Water Availability:** [ ] Available   [ ] Limited   [ ] Not Available
-- **Water Quality:** 
-- **Cooling Tower Feasibility:** 
+## Review
 
-### Grid Connection
-- **Distance to Transmission Line (miles):** 
-- **Existing Utility Interconnection:** [ ] Yes   [ ] No
-- **Utility Cooperative:** 
-- **Interconnection Requirements:** 
-
----
-
-## 5. Recommendations and Opportunities
-
-### High-Priority Recommendations
-1. 
-2. 
-3. 
-
-### Quick Wins (Low Cost, High Impact)
-- 
-- 
-
-### Long-Term Strategic Improvements
-- 
-- 
-
-### Estimated Energy and Cost Savings
-- **Annual Energy Reduction (%):** 
-- **Annual Cost Reduction ($):** 
-- **Payback Period (years):** 
-
----
-
-## 6. Next Steps
-
-- [ ] Detailed engineering study
-- [ ] Financial analysis
-- [ ] Permitting and approvals
-- [ ] Equipment procurement
-- [ ] Installation planning
-
----
-
-## 7. Attachments
-
-- [ ] Site photographs
-- [ ] Utility bills
-- [ ] Building floor plans
-- [ ] Electrical system diagrams
-- [ ] Equipment nameplate data
-
----
-
-**Assessment Completed By:** ______________________ **Date:** ____________
-
-**Reviewed By:** ______________________ **Date:** ____________
+- Prepared by / date:
+- Reviewed by / date:
+- Assessment revision and source-file location:

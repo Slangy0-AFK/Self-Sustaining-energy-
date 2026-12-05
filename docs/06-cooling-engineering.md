@@ -1,98 +1,21 @@
 # Cooling Engineering
 
-## Purpose
-Design data center cooling systems optimized for efficiency and energy independence.
+## Purpose and ownership
 
-## Cooling Load Analysis
+Establish the thermal load and evaluate cooling choices, efficiency, water, and heat-rejection impacts. Facility and IT evidence belongs in Document 02; cooling controls belong in Document 07; procurement requirements belong in Document 08.
 
-### Heat Generation
-- Server and IT equipment power consumption
-- Lighting load
-- People load
-- Infiltration and transmission losses
-- Peak cooling requirements (kW)
+## Establish thermal cases
 
-### Seasonal Variations
-- Summer design day
-- Winter design day
-- Intermediate seasons
-- Diversity factors
+Use measured IT and facility load where possible. Identify current and planned rack densities, air/liquid cooling boundaries, redundancy, operating setpoints, ambient design conditions, and load growth. Reconcile IT electrical input and heat rejection assumptions; include cooling auxiliaries and other material facility loads in the energy model.
 
-## Cooling System Architecture
+Use site-specific weather and water constraints. The Chicago example is for scoping only and is not a default climate/design condition. Confirm applicable design weather and extremes with the project’s mechanical engineer.
 
-### Primary Cooling Approach
-- Air cooling vs. liquid cooling
-- Hot aisle/cold aisle containment
-- In-row cooling units
-- Chilled water systems
-- Precision air conditioning (CRAC/CRAH)
+## Evaluate alternatives
 
-### Free Cooling Opportunities
-- Outdoor air economizer
-- Water-side economizer
-- Ground-source heat rejection
-- Night cooling storage
-- Seasonal variations exploitation
+Compare the existing system and viable alternatives using total energy, peak power, water use, maintainability, resilience, controls interaction, and constructability. Consider containment, supply/return temperatures, free cooling where appropriate, chiller and tower performance, pumps/fans and variable-speed control, liquid-cooling interfaces, heat recovery, and waste-heat opportunities.
 
-## Chilled Water System (if applicable)
-- Water source (cooling tower, ground loop, municipality)
-- Pump specifications and control
-- Chiller selection and efficiency
-- Piping layout and insulation
-- Expansion tank and pressurization
-- Freeze protection
-- Legionella control
+Model part-load and seasonal performance rather than relying only on nameplate efficiency. Record assumptions for ambient conditions, approach temperatures, redundancy, water treatment, and auxiliary power. Avoid claiming a universal PUE target; agree the metric boundary and target for the project.
 
-## Cooling Tower Design (if applicable)
-- Type (dry, wet, hybrid)
-- Capacity and design temperatures
-- Fan and motor specifications
-- Water treatment system
-- Environmental compliance
-- Noise mitigation
+## Outputs and handoff
 
-## Thermodynamic Efficiency Improvements
-- Variable speed drives
-- Thermostatic expansion valves
-- Heat recovery systems
-- Waste heat utilization
-- Renewable integration points
-
-## Controls and Optimization
-- Setpoint management
-- Load balancing
-- Predictive algorithms
-- Real-time optimization
-- Integration with energy management system
-
-## Performance Metrics
-- PUE (Power Usage Effectiveness)
-- CUE (Cooling Efficiency)
-- Dew point monitoring
-- Supply/return temperatures
-- Efficiency targets
-
-## Commissioning and Testing
-- System balancing
-- Performance verification
-- Setpoint tuning
-- Efficiency baseline establishment
-- Documentation
-
-## Maintenance Plan
-- Filter replacement schedule
-- Cleaning procedures
-- Component maintenance
-- System inspection protocol
-- Performance monitoring
-
-## Document Owner
-[To be assigned]
-
-## Last Updated
-[Date]
-
-## References
-- ASHRAE TC 9.9 Data Center Cooling Standards
-- ASHRAE 90.1 (Energy Efficiency)
-- PUE benchmarking data
+Provide thermal load cases, system alternatives, hourly or seasonal energy impacts, water implications, equipment/interface requirements, and operating constraints. Pass cooling demand to the electrical and renewable/storage analyses, and control sequences to Document 07. Document 12 owns performance acceptance.

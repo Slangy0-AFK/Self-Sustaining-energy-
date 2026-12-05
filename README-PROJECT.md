@@ -1,231 +1,72 @@
-# US Data Center Energy Independence
+# Data Center Energy Resilience and Self-Sustaining Systems
 
-A comprehensive framework and implementation guide for achieving energy independence in US data centers through renewable generation, energy storage, and advanced energy management systems.
+## Purpose and scope
 
-## Overview
+This repository is a planning and engineering reference for evaluating data-center energy systems, including facility efficiency, on-site generation, storage, utility interaction, controls, backup resources, construction, and acceptance. It is not a site design, a sizing result, a permit package, or a substitute for the authority having jurisdiction (AHJ), utility, equipment vendors, or licensed engineers of record.
 
-This project provides a complete blueprint for designing, implementing, and operating data center facilities that can achieve full or near-full energy independence through:
+The Chicago data-center material supplied with this project is an example for scoping only. It does not establish a project location, climate basis, load, equipment choice, or design requirement. Any figures in the supplied sizing material are illustrative inputs until replaced and verified with site-specific data.
 
-- **Solar Photovoltaic (PV) Generation** – Leveraging rooftop and ground-mounted solar arrays
-- **Energy Storage Systems** – Battery-based storage for load shifting and reliability
-- **Advanced Controls** – Smart energy management and optimization algorithms
-- **Efficient Cooling** – Optimized HVAC systems with thermal efficiency improvements
-- **Grid Integration** – Seamless utility interconnection and demand response capabilities
+## How to use the references
 
-## Key Features
+Keep the documents’ responsibilities distinct:
 
-✅ **Comprehensive Documentation** – 14 detailed guides covering all aspects of design and implementation  
-✅ **Financial Modeling** – Complete ROI analysis, incentive tracking, and financial projections  
-✅ **Technical Specifications** – Detailed equipment requirements and performance criteria  
-✅ **Practical Templates** – Facility assessment, equipment registry, and testing checklists  
-✅ **Safety and Compliance** – Full regulatory and safety framework  
-✅ **Quality Assurance** – Testing procedures and commissioning verification  
+| Resource | Owns | Use |
+|---|---|---|
+| This guide | Project intent, boundaries, navigation, and decision sequence | Orient the team and agree what “self-sustaining” means |
+| `docs/01-national-design-basis.md` | Design basis, objectives, assumptions, and decision gates | Define the criteria before detailed design |
+| `docs/02-facility-assessment.md` | Evidence collection and baseline | Establish actual facility, utility, and resource inputs |
+| `docs/03`–`docs/07` | Discipline engineering methods | Develop electrical, generation, storage, cooling, and controls concepts |
+| `docs/08-equipment-specifications.md` | Vendor-neutral procurement data requirements | Convert approved design criteria into bid/equipment requirements |
+| `docs/09-construction-installation.md` | Delivery and construction sequencing | Plan execution and handover |
+| `docs/10-safety-compliance.md` | Safety, code, and authority coordination | Identify project-specific obligations and approvals |
+| `docs/11-financial-model.md` | Cost, cash-flow, fuel, and carbon comparison | Compare alternatives using documented assumptions |
+| `docs/12-testing-acceptance.md` | Commissioning and performance evidence | Verify approved requirements and record deviations |
+| `docs/13-drawings-templates.md` | Drawing/document control conventions | Prepare coordinated design and record documents |
+| `docs/14-site-checklist.md` | Master lifecycle gate tracker | Track completion; detailed procedures remain in their owning documents |
+| `templates/` | Blank data capture and tracking forms | Record facility evidence, equipment, and test outcomes |
 
-## Directory Structure
+The supplied spreadsheet and PDFs are reference snapshots, not files in this repository. The handbook informs sizing and delivery workflow; the playbook informs governance, engineering/design reviews, and operating-level choices; the workbook illustrates how assumptions, calculations, dispatch, checks, and cost outputs can be organized. Follow the documents in this repository for topic ownership and use the supplied references as supplementary material.
 
-```
-├── docs/                              # Comprehensive technical documentation
-│   ├── 01-national-design-basis.md   # Design standards and regulatory requirements
-│   ├── 02-facility-assessment.md     # Facility evaluation procedures
-│   ├── 03-electrical-engineering.md  # Electrical system design and integration
-│   ├── 04-renewable-generation.md    # Solar PV system design
-│   ├── 05-energy-storage.md          # Battery storage system specifications
-│   ├── 06-cooling-engineering.md     # HVAC and cooling optimization
-│   ├── 07-controls-automation.md     # Energy management systems
-│   ├── 08-equipment-specifications.md # Detailed equipment datasheets
-│   ├── 09-construction-installation.md # Installation procedures and QA
-│   ├── 10-safety-compliance.md       # Safety standards and compliance
-│   ├── 11-financial-model.md         # Financial analysis and ROI
-│   ├── 12-testing-acceptance.md      # Testing procedures and verification
-│   ├── 13-drawings-templates.md      # Drawing standards and templates
-│   └── 14-site-checklist.md          # Implementation checklists
-│
-├── calculations/                     # Technical calculations and models
-│   ├── solar-sizing/                 # Solar system sizing calculations
-│   ├── battery-sizing/               # Battery capacity sizing analysis
-│   ├── cooling-loads/                # Thermal load calculations
-│   └── energy-model/                 # Annual energy production models
-│
-├── templates/                        # Reusable project templates
-│   ├── facility-assessment.md        # Site assessment template
-│   ├── equipment-register.csv        # Equipment tracking spreadsheet
-│   └── testing-register.csv          # Test tracking spreadsheet
-│
-├── diagrams/                         # System architecture diagrams
-│
-├── demonstrations/                   # Case studies and examples
-│
-├── references/                       # Industry standards and guides
-│
-└── LICENSE                          # Project license
+## Define the outcome before sizing
 
-```
+“Self-sustaining” is not a single technical condition. State the required operating boundary and evidence explicitly:
 
-## Document Guide
+- **Grid-connected renewable matching:** distinguish annual energy matching from hourly matching; neither by itself demonstrates island operation.
+- **Island-capable operation:** define the critical load, transition and operating conditions, duration, and restoration behavior to be demonstrated.
+- **Level 4A fuel-backed self-sustaining microgrid:** identify fuel supply, storage, runtime, replenishment, emissions, and contingency assumptions.
+- **Level 4B fuel-free microgrid:** demonstrate the required service without relying on fuel-backed generation under the stated design conditions.
 
-| Document | Purpose | Audience |
-|----------|---------|----------|
-| 01-National Design Basis | Establish design standards and regulatory requirements | Project managers, engineers |
-| 02-Facility Assessment | Evaluate existing facility and identify opportunities | Site engineers, assessors |
-| 03-Electrical Engineering | Design electrical systems and utility interconnection | Electrical engineers |
-| 04-Renewable Generation | Plan and design solar PV systems | Solar engineers |
-| 05-Energy Storage | Specify battery storage and management systems | Battery/storage engineers |
-| 06-Cooling Engineering | Design efficient HVAC systems | Mechanical engineers |
-| 07-Controls & Automation | Develop smart energy management systems | Control systems engineers |
-| 08-Equipment Specifications | Provide detailed equipment requirements | Procurement specialists |
-| 09-Construction & Installation | Guide installation and commissioning procedures | Project managers, contractors |
-| 10-Safety & Compliance | Ensure regulatory and safety compliance | Safety officers, compliance managers |
-| 11-Financial Model | Analyze costs, savings, and ROI | Financial analysts, decision makers |
-| 12-Testing & Acceptance | Verify system performance and functionality | Quality assurance, commissioning teams |
-| 13-Drawings & Templates | Provide drawing and document standards | Design engineers, documentation team |
-| 14-Site Checklist | Track implementation milestones | Project coordinators |
+These are different objectives, not interchangeable labels. The referenced framework distinguishes grid-connected operation, annual and hourly renewable matching, island capability, and the Level 4A/4B pathways. Use the playbook's exact criteria when assigning a numbered level; this repository does not redefine its thresholds. A fuel-backed system is not necessarily zero-carbon or fuel-independent. Agree which loads, time horizon, weather conditions, reliability criteria, and boundary (facility, campus, or contracted supply) are in scope before comparing options. Do not assign a level based only on annual renewable percentage.
 
-## Quick Start Guide
+## Recommended project sequence
 
-### For Project Managers
-1. Start with **02-Facility Assessment** to understand the current state
-2. Review **11-Financial Model** to establish business case
-3. Use **14-Site Checklist** to track implementation
+1. **Set objectives and constraints.** Agree operating outcome, critical loads, resilience boundary, reliability, emissions, water, space, schedule, and budget constraints. Record assumptions and decision owners.
+2. **Establish the baseline.** Gather interval utility data, bills and tariffs, electrical one-lines, IT and cooling loads, equipment records, weather/resource data, and operating constraints. Record data source, period, units, and confidence.
+3. **Screen options.** Compare efficiency, grid-connected generation, storage, island-capable architectures, and fuel/no-fuel pathways. Use screening models only to narrow alternatives.
+4. **Develop and validate sizing.** Replace illustrative or synthetic inputs with measured, vendor-confirmed, and site-specific data. Test representative and adverse conditions; document limitations and sensitivities.
+5. **Engineer and procure.** Complete discipline studies, code/utility coordination, hazard reviews, drawings, specifications, cost estimates, and required approvals before procurement or construction.
+6. **Build, commission, and operate.** Use approved construction documents, defined acceptance criteria, integrated testing, operator training, and a measured performance baseline.
 
-### For Engineers
-1. Begin with **01-National Design Basis** for standards and requirements
-2. Review domain-specific documents (03-10) for your area
-3. Use **13-Drawings & Templates** for design standards
+## Modeling and data discipline
 
-### For Implementation Teams
-1. Reference **09-Construction Installation** for procedures
-2. Follow **12-Testing & Acceptance** for verification
-3. Use templates in `/templates/` for tracking
+The supplied sizing toolkit is an organizing aid, not a certified design tool. Its example facility mix and sizing values must not be treated as project inputs. In that workbook, blue cells are editable inputs, yellow cells indicate open/placeholder items, and the intended review path is `Load`, `Electrical`, `Cooling`, `PV_BESS`, `Microgrid`, `Fuel_Carbon`, then `Checks`. Its 8,760-hour dispatch uses synthetic solar data; replace that series with quality-controlled, site-specific hourly weather/generation data before relying on dispatch or autonomy conclusions.
 
-## Key Metrics and Targets
+Document units, source, timestamp/period, uncertainty, and responsible reviewer for every material input. Reconcile annual energy totals with interval data, and reconcile IT, cooling, and facility loads to utility-meter records. Label screening results as screening results. Resolve every failed check; do not hide it by changing assumptions without recording the reason.
 
-### Energy Independence
-- **Target Renewable Percentage:** ≥80-100%
-- **Target PUE (Power Usage Effectiveness):** ≤1.3
-- **Target System Reliability:** ≥99.99% uptime
+## Engineering authority and limitations
 
-### Financial
-- **Target Simple Payback Period:** 7-10 years
-- **Target IRR:** 10-15%
-- **Target NPV (10-year horizon):** Positive
+Codes, standards, tariffs, incentives, interconnection rules, and equipment availability vary by location and change over time. Confirm applicable editions and requirements with the AHJ, utility, qualified design professionals, and current vendor documentation. Use a licensed engineer of record for final design and sealed calculations where required. Obtain appropriate fire, structural, environmental, and operational reviews for the selected site and technology.
 
-### Environmental
-- **Carbon Reduction:** Metric tons CO₂ avoided annually
-- **Water Savings:** Reduction in cooling water consumption
-- **Sustainable Operations:** 100% renewable energy during peak solar hours
+No project-specific performance, cost, reliability, carbon, or schedule target is guaranteed here. Set acceptance thresholds from approved project requirements, contracts, operating constraints, and verified design data.
 
-## Implementation Phases
+## Repository map
 
-### Phase 1: Planning and Design (Months 1-6)
-- Site assessment and resource evaluation
-- Concept design and preliminary sizing
-- Financial analysis and business case
-- Permitting and approvals
-
-### Phase 2: Detailed Engineering (Months 4-9)
-- Detailed system design
-- Equipment specifications and procurement
-- Engineering calculations and verifications
-- Safety and compliance review
-
-### Phase 3: Construction and Installation (Months 9-18)
-- Site preparation and foundation work
-- Equipment installation and integration
-- Electrical connections and testing
-- Control system configuration
-
-### Phase 4: Commissioning and Operations (Months 18-24)
-- Factory and site acceptance testing
-- System startup and optimization
-- Operator training and documentation
-- Performance verification and baseline
-
-## Standards and Compliance
-
-This framework complies with:
-- **National Electrical Code (NEC)** – Electrical safety and installation
-- **IEEE 1547** – Interconnection of distributed resources
-- **IEEE 1013** – Battery energy storage systems
-- **ASHRAE 90.1** – Energy efficiency standards
-- **NFPA Standards** – Fire and life safety
-- **State and Local Building Codes** – Jurisdiction-specific requirements
-
-## Tools and Resources
-
-### Recommended Software
-- **CAD:** AutoCAD, Revit for design and documentation
-- **Energy Modeling:** NREL PVWatts, SAM, EnergyPlus
-- **Financial Modeling:** Excel, Python for analysis
-- **Controls:** PLC programming, BACnet/Modbus controllers
-- **Monitoring:** SCADA/EMS platforms for operations
-
-### Industry References
-- National Renewable Energy Laboratory (NREL)
-- U.S. Department of Energy (DOE)
-- American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)
-- IEEE Standards Association
-- National Fire Protection Association (NFPA)
-
-## Getting Started
-
-### Step 1: Clone or Download This Repository
-All documentation and templates are available in the structured directory above.
-
-### Step 2: Customize for Your Facility
-1. Update facility-specific information in templates
-2. Adapt sizing calculations for your location and load profile
-3. Adjust financial assumptions based on local energy rates and incentives
-
-### Step 3: Work Through Implementation Phases
-Follow the 14-document structure sequentially or in parallel based on your project needs.
-
-### Step 4: Engage Professional Team
-- Licensed electrical engineers for electrical design
-- HVAC engineers for cooling system optimization
-- PV and battery engineers for renewable/storage systems
-- Project management professionals for execution
-
-## Support and Resources
-
-### Documentation Maintenance
-Each document includes sections for:
-- Document owner/responsibility assignment
-- Last updated date
-- Relevant references and standards
-
-### Customization
-All templates and checklists are designed to be adapted for specific projects. Modify as needed while maintaining compliance with applicable standards.
-
-### Feedback and Contributions
-For improvements, corrections, or additions to this framework, please submit feedback through your organization's document management system.
+- [Technical guides](./docs/) — discipline guidance and project gates
+- [Templates](./templates/) — blank facility, equipment, and test records
+- [Quick reference](./QUICK_REFERENCE.md) — task-to-document index
+- [Implementation summary](./IMPLEMENTATION_SUMMARY.md) — documentation status and boundaries
+- [Project structure](./PROJECT_STRUCTURE.txt) — current tracked layout
 
 ## License
 
-This project documentation is provided under the [LICENSE](./LICENSE) terms. See the LICENSE file for details on permitted uses and restrictions.
-
----
-
-## Contact and Support
-
-For questions about specific documents or technical content:
-1. Refer to the "Document Owner" section in each document
-2. Contact the project management team
-3. Consult industry experts for specialized topics
-
-## Related Projects and Case Studies
-
-See the `/demonstrations/` and `/references/` directories for:
-- Completed case studies
-- Best practices from similar projects
-- Industry benchmarking data
-- Technical research papers
-
----
-
-**Last Updated:** [Date]  
-**Project Version:** 1.0  
-**Status:** Ready for Implementation  
-
----
-
-**Note:** This framework is designed as a comprehensive guide for data center energy independence projects. All designs must be adapted to local conditions, codes, and requirements. Professional engineering and legal review is recommended before implementation.
+See [LICENSE](./LICENSE) for use and redistribution terms.

@@ -51,6 +51,10 @@ To save the hourly summary and each hourly result to a JSON file:
 
 GitHub Actions runs the same test suite when code is pushed or a pull request is opened.
 
+## Roadmap reality check
+
+See [ROADMAP_REALITY_CHECK.md](ROADMAP_REALITY_CHECK.md) for a candid status review, evidence gaps, engineering and commercial risks, and the go/no-go plan for moving from screening tools to a real pilot. It separates demonstrated results from targets and unverified claims.
+
 ## What this project is building
 
 - A repeatable retrofit method that keeps healthy electrical, cooling, UPS, and backup infrastructure where safe.

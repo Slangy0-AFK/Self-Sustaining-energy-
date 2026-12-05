@@ -1,25 +1,41 @@
 # Self-Sustaining Data Center Energy
 
-**A brownfield retrofit program for reducing data-center energy costs, emissions, grid dependence, and delivery time—while keeping existing facilities operating.**
+**A brownfield retrofit program for modular, grid-connected and potentially grid-independent data-center power—designed to reduce energy costs, emissions, grid dependence, and delivery time while keeping existing facilities operating.**
 
 The goal is to retrofit the data centers that already exist, not assume every operator can wait years for a new facility. Reuse sound infrastructure, add modular energy systems in phases, and move repeatable work off-site where possible.
 
-“Self-sustaining” is an engineering target, not a claim of free or unlimited energy. Annual renewable matching, 24/7 clean-energy matching, and the ability to operate during a grid outage are different tests. This project measures them separately.
+The long-term direction is a **modular standalone power plant for existing data centers**: a system that combines on-site generation, storage, suitable firm power, power conversion, and microgrid controls. It should be able to work with the utility or, where the site-specific design proves it safe and reliable, operate independently. This is an engineering target—not a claim that the current project already provides standalone power.
+
+“Self-sustaining” is an engineering target, not a claim of free or unlimited energy. Annual renewable matching, 24/7 clean-energy matching, grid-independent operation, and independence from fuel deliveries are different tests. This project measures them separately.
 
 ## Start here
 
-1. Read the [Brownfield Retrofit Playbook](RETROFIT_PLAYBOOK.md).
-2. Review the [pilot site design basis](PILOT_SITE_DESIGN.md) and [candidate selection note](PILOT_CANDIDATE_SELECTION.md).
-3. Copy [example facility inputs](examples/sample_site.json) and replace the sample values with measured site data.
-4. Run the [annual retrofit planner](tools/retrofit_planner.py):
+1. Read the [Standalone Power Architecture](STANDALONE_POWER_ARCHITECTURE.md) for the proposed long-term system direction.
+2. Read the [Brownfield Retrofit Playbook](RETROFIT_PLAYBOOK.md).
+3. Review the [pilot site design basis](PILOT_SITE_DESIGN.md) and [candidate selection note](PILOT_CANDIDATE_SELECTION.md).
+4. Copy [example facility inputs](examples/sample_site.json) and replace the sample values with measured site data.
+5. Run the [annual retrofit planner](tools/retrofit_planner.py):
 
        python tools/retrofit_planner.py examples/sample_site.json
 
-5. Try the [hourly profile example](examples/hourly_profile_sample.csv) with the [hourly model settings](examples/hourly_model_config.json):
+6. Try the [hourly profile example](examples/hourly_profile_sample.csv) with the [hourly model settings](examples/hourly_model_config.json):
 
        python tools/hourly_energy_model.py examples/hourly_profile_sample.csv examples/hourly_model_config.json
 
-6. Use the [facility assessment template](templates/facility-assessment.md) to collect verified site information.
+7. Use the [facility assessment template](templates/facility-assessment.md) to collect verified site information.
+
+## Target system: a modular data-center power plant
+
+The project is moving beyond energy-cost reduction alone toward a modular power plant that can be added to existing facilities. The proposed system has these layers:
+
+- **Generation:** On-site solar, wind, and other suitable local resources.
+- **Firm power:** A dependable source for prolonged renewable shortages, selected for the actual site's resource, permitting, fuel security, emissions, and service requirements.
+- **Storage:** Batteries for fast response and shorter gaps, with long-duration storage evaluated where it makes technical and economic sense.
+- **Power infrastructure:** Inverters, transformers, switchgear, UPS, protection, and distribution.
+- **Microgrid controls:** Coordinate supply, storage, grid connection, safe islanding, and restoration.
+- **Facility services:** Include cooling and other essential loads, not just IT equipment.
+
+The intended operating modes are grid-connected, grid-independent for a defined load and duration, and expandable in modules. A grid-independent system is not automatically renewable-only or fuel-independent. See [Standalone Power Architecture](STANDALONE_POWER_ARCHITECTURE.md) for the design questions, stages, and limitations.
 
 ## Run the tests
 
@@ -38,12 +54,13 @@ GitHub Actions runs the same test suite when code is pushed or a pull request is
 ## What this project is building
 
 - A repeatable retrofit method that keeps healthy electrical, cooling, UPS, and backup infrastructure where safe.
-- Modular generation, storage, controls, and cooling packages.
+- A modular power-plant architecture combining generation, storage, firm supply, power conversion, and microgrid controls.
 - Faster delivery through parallel surveys and approvals, prefabricated skids/panels, factory testing, and planned maintenance-window tie-ins.
 - Energy models that separate annual renewable coverage, hourly clean supply, battery autonomy, and grid dependence.
+- A staged path from grid-connected operation to tested island capability, where site conditions support it.
 - Evidence from real meter data—not unsupported performance claims.
 
-## Energy independence: four separate measures
+## Energy independence: separate measures
 
 | Measure | What it proves | What it does not prove |
 |---|---|---|
@@ -51,6 +68,7 @@ GitHub Actions runs the same test suite when code is pushed or a pull request is
 | Hourly clean-energy coverage | Clean supply matches demand hour by hour | The site can safely island |
 | Battery autonomy | Estimated time batteries can support a stated critical load | Batteries can power the site indefinitely |
 | Islanding capability | An approved microgrid can separate and operate safely | The site has enough energy for an unlimited outage |
+| Fuel independence | The system can operate without ongoing fuel deliveries | This is achieved merely by adding a generator |
 
 ## Working models
 
@@ -68,9 +86,9 @@ The repository also contains 14 engineering guides covering facility assessment,
 
 ## Development status
 
-- **Added in this branch:** brownfield retrofit playbook, annual screening calculator, hourly clean-energy and battery screening model, example inputs, automated unit tests, and GitHub Actions test workflow.
-- **Not yet established:** pilot site, verified interval load data, site-specific renewable resource, vendor quotations, utility approval, engineered drawings, construction, or measured operating results.
-- **Next proof point:** replace the short demonstration profile with a complete year of verified facility and supply data, then review the results alongside a qualified site engineering study.
+- **Added in this branch:** brownfield retrofit playbook, standalone power architecture direction, annual screening calculator, hourly clean-energy and battery screening model, example inputs, automated unit tests, and GitHub Actions test workflow.
+- **Not yet established:** pilot site, verified interval load data, site-specific renewable resource, vendor quotations, utility approval, engineered drawings, construction, commissioning, or measured grid-independent operation.
+- **Next proof point:** obtain authorized full-year facility interval data and an inventory of existing electrical and cooling infrastructure. Use these to compare grid-connected, island-capable, and more ambitious grid-independent configurations.
 
 ## Safety
 

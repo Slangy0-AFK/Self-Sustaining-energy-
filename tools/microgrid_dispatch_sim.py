@@ -49,7 +49,7 @@ def synthetic_year(seed=0, lat=42.0, kmean=0.50, kamp=0.12, specific_yield=1400.
 
 
 def dispatch(pv_per_kwdc, pv_kwdc, load_kw, bess_kwh, dod=0.9, eol=0.8,
-             rte=0.88, crate_h=2.0, soc0=0.0):
+             rte=0.88, crate_h=2.0, soc0=0.0, generator_kw=None):
     """Dispatch one hourly year. Initial SOC defaults to zero to avoid free energy."""
     pv_kwdc = _finite_nonnegative(pv_kwdc, "PV capacity")
     bess_kwh = _finite_nonnegative(bess_kwh, "battery capacity")
@@ -72,13 +72,17 @@ def dispatch(pv_per_kwdc, pv_kwdc, load_kw, bess_kwh, dod=0.9, eol=0.8,
     if soc0 > 0 and bess_kwh == 0:
         raise ValueError("initial SOC must be zero when battery capacity is zero")
 
+    if generator_kw is not None:
+        generator_kw = _finite_nonnegative(generator_kw, "generator capacity")
+    generator_limit = math.inf if generator_kw is None else generator_kw
+
     pv = pv_profile * pv_kwdc
     usable = bess_kwh * dod * eol
     power = bess_kwh / crate_h if bess_kwh > 0 else 0.0
     eta = math.sqrt(rte)
     soc = soc0 * usable
     gen = np.zeros(len(pv)); dis = np.zeros(len(pv)); direct = np.zeros(len(pv))
-    cur = np.zeros(len(pv)); soc_hist = np.zeros(len(pv))
+    cur = np.zeros(len(pv)); soc_hist = np.zeros(len(pv)); unserved = np.zeros(len(pv))
     for i in range(len(pv)):
         p, l = pv[i], load[i]
         direct[i] = min(p, l)
@@ -87,11 +91,14 @@ def dispatch(pv_per_kwdc, pv_kwdc, load_kw, bess_kwh, dod=0.9, eol=0.8,
         ch = min(surplus, power, max(usable - soc, 0.0) / eta)
         di = min(deficit, power, soc * eta)
         soc = soc + ch * eta - di / eta
-        gen[i] = deficit - di
+        remaining = deficit - di
+        gen[i] = min(remaining, generator_limit)
+        unserved[i] = remaining - gen[i]
         dis[i] = di
         cur[i] = surplus - ch
         soc_hist[i] = soc
-    return dict(pv=pv, load=load, direct=direct, dis=dis, gen=gen, cur=cur, soc=soc_hist)
+    return dict(pv=pv, load=load, direct=direct, dis=dis, gen=gen, unserved=unserved,
+                cur=cur, soc=soc_hist)
 
 
 def summarize(r, kwh_per_liter=3.8):
@@ -99,6 +106,7 @@ def summarize(r, kwh_per_liter=3.8):
     if kwh_per_liter == 0:
         raise ValueError("generator kWh per liter must be greater than zero")
     gen = r["gen"]
+    unserved = r.get("unserved", np.zeros_like(gen))
     if len(gen) < 336:
         raise ValueError("at least 336 hourly records are required for 14-day fuel windows")
     run = longest = 0
@@ -112,6 +120,8 @@ def summarize(r, kwh_per_liter=3.8):
     return {
         "renewable_pct": (r["direct"].sum() + r["dis"].sum()) / load_total * 100 if load_total else 0.0,
         "generator_gwh": gen.sum() / 1e6,
+        "unserved_load_gwh": unserved.sum() / 1e6,
+        "generator_peak_kw": float(gen.max()) if len(gen) else 0.0,
         "curtailed_pct_of_pv": r["cur"].sum() / max(pv_total, 1) * 100,
         "gen_hours": int((gen > 1).sum()),
         "longest_run_h": longest,
@@ -150,6 +160,7 @@ def main():
     ap.add_argument("--rte", type=float, default=0.88)
     ap.add_argument("--crate-h", type=float, default=2.0, help="battery hours at full power")
     ap.add_argument("--initial-soc", type=float, default=0.0, help="initial SOC fraction; default 0 avoids free starting energy")
+    ap.add_argument("--generator-kw", type=float, help="firm generator output limit in kW; omit for unlimited-generator screening")
     ap.add_argument("--kwh-per-liter", type=float, default=3.8, help="generator electricity per liter of fuel")
     ap.add_argument("--export", help="write hourly results for the FIRST pv/bess pair to this CSV")
     a = ap.parse_args()
@@ -173,6 +184,8 @@ def main():
             src = "SYNTHETIC weather (lat %.0f, yield %.0f, %d years): scoping only" % (a.lat, a.yld, a.seeds)
         if not 0 <= a.initial_soc <= 1:
             raise ValueError("--initial-soc must be between 0 and 1")
+        if a.generator_kw is not None and (a.generator_kw < 0 or not math.isfinite(a.generator_kw)):
+            raise ValueError("--generator-kw must be finite and non-negative")
         if not 0 < a.kwh_per_liter or not math.isfinite(a.kwh_per_liter):
             raise ValueError("--kwh-per-liter must be finite and greater than zero")
     except ValueError as exc:
@@ -180,14 +193,16 @@ def main():
 
     print("Data:", src)
     print("Average load: %.0f kW  (%.2f GWh/yr)" % (load.mean(), load.sum() / 1e6))
-    print("%8s %8s | %9s %8s %9s %6s %7s %9s %9s %10s %10s" % (
-        "PV MWdc", "BESS MWh", "renew %", "gen GWh", "curtail %", "gen h", "run h", "7d MWh", "14d MWh", "fuel7d L", "fuel14d L"))
+    print("%8s %8s | %8s %8s %9s %9s %6s %7s %9s %9s %10s %10s %11s" % (
+        "PV MWdc", "BESS MWh", "renew %", "gen GWh", "unserved", "gen peak", "gen h", "run h",
+        "7d MWh", "14d MWh", "fuel7d L", "fuel14d L", "fuel-year L"))
     first = True
     for pv in a.pv_mwdc:
         for b in a.bess_mwh:
             rows = []
             for y in years:
-                r = dispatch(y, pv * 1000, load, b * 1000, a.dod, a.eol, a.rte, a.crate_h, a.initial_soc)
+                r = dispatch(y, pv * 1000, load, b * 1000, a.dod, a.eol, a.rte,
+                             a.crate_h, a.initial_soc, a.generator_kw)
                 rows.append(summarize(r, a.kwh_per_liter))
                 if first and a.export:
                     np.savetxt(a.export, np.column_stack([r["pv"], r["load"], r["direct"], r["dis"], r["gen"], r["cur"], r["soc"]]),
@@ -196,12 +211,15 @@ def main():
             m = {k: float(np.mean([x[k] for x in rows])) for k in rows[0]}
             worst7 = max(x["worst_7d_mwh"] for x in rows)
             worst14 = max(x["worst_14d_mwh"] for x in rows)
-            print("%8.1f %8.1f | %9.1f %8.2f %9.1f %6d %7d %9.0f %9.0f %10.0f %10.0f" % (
-                pv, b, m["renewable_pct"], m["generator_gwh"], m["curtailed_pct_of_pv"], m["gen_hours"],
-                max(x["longest_run_h"] for x in rows), worst7, worst14,
-                worst7 * 1000 / a.kwh_per_liter, worst14 * 1000 / a.kwh_per_liter))
+            print("%8.1f %8.1f | %8.1f %8.2f %9.3f %9.0f %6d %7d %9.0f %9.0f %10.0f %10.0f %11.0f" % (
+                pv, b, m["renewable_pct"], m["generator_gwh"], m["unserved_load_gwh"],
+                m["generator_peak_kw"], m["gen_hours"], max(x["longest_run_h"] for x in rows),
+                worst7, worst14, worst7 * 1000 / a.kwh_per_liter,
+                worst14 * 1000 / a.kwh_per_liter, m["fuel_year_liters"]))
     print("\nNote: starting SOC is zero by default. Synthetic weather is for scoping only.")
-    print("7d/14d and fuel columns show the worst simulated window/year; they are not guaranteed fuel requirements.")
+    print("Generator output is unlimited unless --generator-kw is supplied; unserved energy is then reported.")
+    print("7d/14d fuel values are worst simulated windows; annual fuel is the simulated-year total.")
+    print("Fuel estimates depend on the assumed kWh/liter and exclude reserve, outages, degradation, and delivery constraints.")
 
 
 if __name__ == "__main__":

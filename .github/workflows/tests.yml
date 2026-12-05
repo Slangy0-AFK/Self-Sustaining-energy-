@@ -31,3 +31,4 @@ jobs:
 
       - name: Check hourly model example
         run: python tools/hourly_energy_model.py examples/hourly_profile_sample.csv examples/hourly_model_config.json
+\n      - name: Check microgrid dispatch example\n        run: python tools/microgrid_dispatch_sim.py --load-kw 2163 --pv-mwdc 6 10 --bess-mwh 0 20\n

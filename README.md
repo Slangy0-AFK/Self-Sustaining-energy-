@@ -39,7 +39,7 @@ The intended operating modes are grid-connected, grid-independent for a defined 
 
 ## Run the tests
 
-**Requirements:** Python 3.11 or newer. The tools and tests use only Python's standard library; no package installation is needed.
+**Requirements:** Python 3.11 or newer. The core planner and hourly model use only Python's standard library. The separate microgrid dispatch simulator requires NumPy; install it with `python -m pip install -r requirements-microgrid.txt`.
 
 From the repository root, run:
 
@@ -74,7 +74,7 @@ GitHub Actions runs the same test suite when code is pushed or a pull request is
 
 The annual planner estimates facility energy, on-site solar production, contracted renewable and firm-clean supply, annual coverage and shortfall, and simplified battery autonomy.
 
-The hourly model simulates consecutive hourly demand and clean supply. It uses clean supply first, charges the battery only from clean-energy surplus, then discharges it against later shortfalls while preserving the configured reserve. It reports clean energy delivered, grid imports, unserved load, curtailed clean energy, battery losses, and state of charge.
+The hourly model simulates consecutive hourly demand and clean supply. It uses clean supply first, charges the battery only from clean-energy surplus, then discharges it against later shortfalls while preserving the configured reserve. It reports clean energy delivered, grid imports, unserved load, curtailed clean energy, battery losses, and state of charge.\n\nThe separate microgrid dispatch simulator compares PV, battery and firm-generator combinations over 8,760 hourly steps. It can use synthetic weather for rough screening or user-supplied PV and load-shape CSV files. Synthetic weather is not a site forecast. Initial battery state of charge defaults to zero so the model does not receive free starting energy; if a nonzero initial SOC is supplied, that energy is counted as renewable-origin and must be justified. The model does not simulate generator outages, fuel delivery constraints, ramp rates, minimum loading, maintenance, sub-hourly load steps, or detailed microgrid protection and controls. Its results are not a fuel guarantee or construction design.
 
 The hourly CSV must contain one row per consecutive hour and these columns: `timestamp`, `facility_load_mw`, `onsite_renewable_mw`, `contracted_renewable_mw`, and `firm_clean_mw`. Use consistent ISO timestamps. A full non-leap year has 8,760 rows; a full leap year has 8,784. Shorter profiles are useful for checking behavior but must not be presented as annual results.
 

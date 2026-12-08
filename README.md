@@ -25,3 +25,5 @@ Provides site assessment, load definitions, energy-system sizing, equipment spec
 **Connection contract:** A validated data-source adapter exposes approved project inputs, units, source revisions, and engineering assumptions to the coordinator.
 
 The central integration guide and module inventory are maintained in the [AI Reliability & Operations Framework](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
+
+**Runtime handoff:** The coordinator consumes approved, versioned engineering inputs through a data-source adapter that preserves units, assumptions, document revisions, and review status.
